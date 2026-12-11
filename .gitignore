@@ -1,0 +1,20 @@
+# 凭据红线：不得入库
+*.pem
+*.key
+.env
+.env.*
+secrets.*
+*.token
+tokens.txt
+credentials*
+# 临时文件
+*.tmp
+*.bak
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
