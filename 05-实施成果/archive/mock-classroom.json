@@ -1,0 +1,20 @@
+{
+  "created_at": "2026-12-11T19:30:00+08:00",
+  "roster": [
+    { "学号": "2503408018", "姓名": "蔡可欣", "专业": "信息管理与信息系统", "状态": "正常", "备注": "" },
+    { "学号": "2503408021", "姓名": "李明", "专业": "档案学", "状态": "正常", "备注": "" },
+    { "学号": "2503408035", "姓名": "王华", "专业": "", "状态": "请假", "备注": "病假" }
+  ],
+  "danmaku": [
+    { "id": 1, "room": "ISAD", "content": "这道题选B吧", "nickname": "李明", "visible": true, "created_at": "2026-12-11T19:31:02+08:00" },
+    { "id": 2, "room": "ISAD", "content": "老师能再讲一下吗", "nickname": "王华", "visible": true, "created_at": "2026-12-11T19:32:15+08:00" }
+  ],
+  "questions": [
+    { "id": 1, "room": "ISAD", "stem": "需求分析阶段的核心产出是什么？", "options": "[\"需求规格说明书\",\"项目计划\",\"测试报告\",\"用户手册\"]", "answer_index": 0, "published": true, "created_at": "2026-12-11T19:30:30+08:00" }
+  ],
+  "answers": [
+    { "id": 1, "question_id": 1, "display_name": "李明", "choice": 0, "created_at": "2026-12-11T19:31:10+08:00" },
+    { "id": 2, "question_id": 1, "display_name": "王华", "choice": 1, "created_at": "2026-12-11T19:31:20+08:00" },
+    { "id": 3, "question_id": 1, "display_name": "李明", "choice": 0, "created_at": "2026-12-11T19:31:30+08:00" }
+  ]
+}

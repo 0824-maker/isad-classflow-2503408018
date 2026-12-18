@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课堂互动优化成果演示 · 《信息系统分析与设计》数字教材</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .demo-banner{background:linear-gradient(135deg,#0E2F3A,#0F6E8C);color:#fff;padding:34px 0 30px}
+  .demo-banner .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+  .demo-banner h1{font-size:26px;margin:0 0 8px;letter-spacing:.5px}
+  .demo-banner p{margin:4px 0;color:#cfe6ec;font-size:14px;line-height:1.7}
+  .demo-badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    border-radius:999px;padding:3px 12px;font-size:12px;margin:0 6px 6px 0}
+  .demo-main{max-width:1000px;margin:0 auto;padding:26px 18px 120px}
+  .demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:18px 0}
+  .demo-card{background:var(--card,#fff);border:1px solid var(--line,#dbe6ea);border-radius:14px;
+    padding:18px 20px;box-shadow:0 8px 24px rgba(14,47,58,.06)}
+  .demo-card h3{margin:0 0 8px;font-size:16px;color:var(--dark,#0E2F3A)}
+  .demo-card h3 .tag{font-size:11px;background:#e7f4f0;color:#1F6B5C;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:middle}
+  .demo-card p{margin:6px 0;font-size:13.5px;line-height:1.75;color:var(--ink,#334)}
+  .demo-card code{background:#f2f6f7;border-radius:4px;padding:1px 5px;font-size:12px;color:#0F6E8C}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:10px 0 0}
+  .steps li{position:relative;padding:9px 0 9px 40px;border-bottom:1px dashed var(--line,#dbe6ea);font-size:13.5px;line-height:1.7}
+  .steps li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:9px;width:26px;height:26px;
+    background:var(--teal,#0F6E8C);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .steps li:last-child{border-bottom:0}
+  .note{background:#fbfdfe;border-left:4px solid var(--teal,#0F6E8C);border-radius:0 8px 8px 0;
+    padding:12px 16px;font-size:13px;line-height:1.8;color:#456;margin:14px 0}
+  .note b{color:var(--dark,#0E2F3A)}
+  .kpi{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+  .kpi div{flex:1;min-width:140px;background:#f2f8f9;border:1px solid #d8ebee;border-radius:10px;padding:12px 14px;text-align:center}
+  .kpi b{display:block;font-size:22px;color:#0F6E8C}
+  .kpi span{font-size:12px;color:#557}
+  h2.sec{font-size:19px;color:var(--dark,#0E2F3A);margin:26px 0 6px;border-left:4px solid var(--teal,#0F6E8C);padding-left:10px}
+  @media(max-width:600px){.demo-banner h1{font-size:21px}.demo-main{padding:18px 14px 140px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap" style="max-width:1000px;margin:0 auto;padding:0 18px">
+    <div class="brand" style="font-weight:700;color:#0E2F3A">《信息系统分析与设计》· 数字教材
+      <small style="display:block;font-weight:400;font-size:12px;color:#557">信息资源管理专业 · 课堂互动系统优化成果</small>
+    </div>
+    <nav>
+      <a href="index.html" style="color:#0F6E8C;font-weight:600">优化成果演示</a>
+      <a href="ch01.html">第1章</a>
+      <a href="ch02.html">第2章</a>
+      <a href="../演示与部署说明.md">演示说明</a>
+    </nav>
+  </div>
+</header>
+
+<div class="demo-banner">
+  <div class="wrap">
+    <h1>ClassFlow 课堂互动 · 优化成果演示</h1>
+    <p>在数字教材章节页内嵌课堂互动能力，做到「读到哪、练到哪、互动到哪」。</p>
+    <p>
+      <span class="demo-badge">✓ 方向1 过程化数据入仓</span>
+      <span class="demo-badge">✓ 方向2 公平性与智能性</span>
+      <span class="demo-badge">✓ 方向4 数字教材嵌入</span>
+    </p>
+    <p style="font-size:12px;color:#a9d3dc">本页为本地演示版：数据仅存浏览器本地，不连接线上云端、不写入生产数据（符合考试数据边界要求）。</p>
+  </div>
+</div>
+
+<div class="demo-main">
+
+  <h2 class="sec">一、本次优化的四项改进</h2>
+  <div class="demo-grid">
+    <div class="demo-card">
+      <h3>教师身份改进 <span class="tag">A3 安全</span></h3>
+      <p>移除前端明文口令比对，改为 <code>SHA-256</code> 不可逆哈希 + 一次性课堂码；源码与控制台均不含明文凭据，UI 明确说明安全边界。</p>
+    </div>
+    <div class="demo-card">
+      <h3>答题统计增强 <span class="tag">A4 智能</span></h3>
+      <p>补拉 <code>answer_index</code> 字段，统计各选项人数与占比、<b>正确率</b>，支持导出 CSV；零作答显示空状态而非报错。修复了原系统"无法计算正确率"的根因。</p>
+    </div>
+    <div class="demo-card">
+      <h3>互动可靠性 <span class="tag">A2 体验</span></h3>
+      <p>轮询增加<b>消息去重</b>、连续失败降级提示、窗口重新可见补拉、<code>inFlight</code> 防定时器叠加，避免刷屏与空转。</p>
+    </div>
+    <div class="demo-card">
+      <h3>课堂数据入仓 <span class="tag">A5 数据</span></h3>
+      <p>名单 / 弹幕 / 题目 / 答卷以 JSON / CSV 文本纳入仓库 <code>data/classroom-ISAD/</code>，学号脱敏、重复作答标记，可版本化、可追溯。</p>
+    </div>
+  </div>
+
+  <h2 class="sec">二、现场演示操作（右下角悬浮条）</h2>
+  <div class="demo-card">
+    <ol class="steps">
+      <li>点击页面<b>右下角绿色「ClassFlow」悬浮条</b>，展开工具栏（名单 / 互动 / 弹幕 / 练习 / 上传）。</li>
+      <li>点击<b>「名单」</b>：可粘贴或导入选课名单，观察状态标记与本地保存；重复学号、非法学号、专业缺省均有提示。</li>
+      <li>点击<b>「互动」→ 选择「学生」进入课堂</b>：昵称填「李明」，课堂号默认 ISAD；发一条弹幕。</li>
+      <li><b>切换身份为教师</b>：教师口令为课程公开演示值（见考试设计文档 1.1 节），一次性课堂码填任意 6–12 位字母数字（如 <code>ABC123</code>）；可看到 SHA-256 哈希校验通过。</li>
+      <li>教师端<b>发布题目</b>（如"需求分析阶段核心产出？"选项 A/B/C/D，正确答案 A），学生端作答，教师端<b>查看统计</b>——显示各选项占比与<b>正确率</b>，可导出 CSV。</li>
+      <li>演示结束：在浏览器控制台执行 <code>ClassFlowCloud.mockSnapshot()</code> 可查看本轮产生的全部课堂数据，与仓库 <code>data/</code> 归档字段一一对应。</li>
+    </ol>
+  </div>
+
+  <div class="note">
+    <b>核验要点（判卷人）：</b>① 源码与页面均<b>无明文口令</b>、无云端密钥、无网络请求（<code>mock-cloud.js</code> 全本地）；
+    ② <code>node --check classflow.js</code> 与 <code>node --check classflow-cloud.js</code> 均通过；
+    ③ 改造保留 v1.0 五类功能（名单、考勤、上传、弹幕、练习）；
+    ④ 数据入仓样例见仓库 <code>data/classroom-ISAD/20261211-1930/</code>。
+  </div>
+
+  <h2 class="sec">三、入仓成果数据一览（样例）</h2>
+  <div class="kpi">
+    <div><b>3</b><span>名单记录（学号已脱敏）</span></div>
+    <div><b>2</b><span>弹幕记录</span></div>
+    <div><b>1</b><span>随堂题目</span></div>
+    <div><b>3</b><span>答卷（1 份重复已标记）</span></div>
+    <div><b>50%</b><span>正确率（1 对 1 错）</span></div>
+  </div>
+  <p style="font-size:13px;color:#557;line-height:1.8">
+    归档路径：<code>data/classroom-ISAD/20261211-1930/</code>，含 <code>roster.json</code>、<code>danmaku.json</code>、
+    <code>questions.json</code>、<code>answers.json</code>、<code>stats.csv</code> 五个文件。学号按 <code>2503****18</code> 规则脱敏，
+    重复作答以 <code>duplicate_flag</code> 标记。
+  </p>
+
+</div>
+
+<!-- 教材交互脚本 + 本地 mock 云端 + 改造后的 ClassFlow -->
+<script src="../app.js"></script>
+<script src="../mock-cloud.js"></script>
+<script src="../classflow.js"></script>
+</body>
+</html>

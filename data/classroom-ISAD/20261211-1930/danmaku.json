@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "room": "ISAD",
+    "content": "这道题选B吧",
+    "nickname": "李明",
+    "visible": true,
+    "created_at": "2026-12-11T19:31:02+08:00"
+  },
+  {
+    "id": 2,
+    "room": "ISAD",
+    "content": "老师能再讲一下吗",
+    "nickname": "王华",
+    "visible": true,
+    "created_at": "2026-12-11T19:32:15+08:00"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "question_id": 1,
+    "display_name": "李明",
+    "choice": 0,
+    "created_at": "2026-12-11T19:31:10+08:00",
+    "duplicate_flag": false
+  },
+  {
+    "id": 2,
+    "question_id": 1,
+    "display_name": "王华",
+    "choice": 1,
+    "created_at": "2026-12-11T19:31:20+08:00",
+    "duplicate_flag": false
+  },
+  {
+    "id": 3,
+    "question_id": 1,
+    "display_name": "李明",
+    "choice": 0,
+    "created_at": "2026-12-11T19:31:30+08:00",
+    "duplicate_flag": true
+  }
+]
