@@ -556,6 +556,104 @@ body.cf-lock{overflow:hidden}
   .kpi span{font-size:12px;color:#557}
   h2.sec{font-size:19px;color:var(--dark,#0E2F3A);margin:26px 0 6px;border-left:4px solid var(--teal,#0F6E8C);padding-left:10px}
   @media(max-width:600px){.demo-banner h1{font-size:21px}.demo-main{padding:18px 14px 140px}}
+
+/* ===========================================================
+   A 档 · 无障碍与移动端优化（加分项：键盘可达 / 对比度 / 375px）
+   仅追加样式，不改变任何 JS 逻辑、DOM 结构与 A1 实测闭环
+   =========================================================== */
+/* 键盘可达：全站交互元素统一高对比焦点描边（#C0481B 对白底 5.02:1，达 WCAG AA） */
+:focus-visible{outline:3px solid #C0481B !important;outline-offset:2px}
+.cf-toggle:focus-visible,.cf-tool:focus-visible,.cf-btn:focus-visible,
+.cf-chip:focus-visible,.cf-modal-close:focus-visible,.cf-q-opt:focus-visible,
+.cf-practice-card:focus-visible,.cf-search:focus-visible,.cf-dm-hide:focus-visible{
+  outline:3px solid #C0481B !important;outline-offset:2px;box-shadow:0 0 0 4px rgba(192,72,27,.22)}
+/* 高对比度偏好：加深次要文字与边框 */
+@media (prefers-contrast: more){
+  :root{--mute:#3C4B52;--line:#8CA2AA}
+  .cf-stat,.cf-preview-head,.cf-sub,.cf-dm-hidden{color:#2A3940}
+  .cf-tool{border:1px solid var(--line)}
+}
+/* 375px 移动端：所有可点击控件触控区 >= 40px，避免横向溢出 */
+@media (max-width:420px){
+  html,body{max-width:100%;overflow-x:hidden}
+  .demo-banner .wrap,.demo-main{padding-left:12px;padding-right:12px}
+  .demo-grid{grid-template-columns:1fr}
+  .kpi div{min-width:0}
+  .cf-dock{right:8px;bottom:8px}
+  .cf-toggle{min-height:44px;padding:10px 16px}
+  .cf-tools{max-width:calc(100vw - 16px);gap:6px;padding:6px}
+  .cf-tool{min-width:44px;min-height:44px;justify-content:center;padding:8px}
+  .cf-ico{width:26px;height:26px}
+  .cf-btn{min-height:40px;padding:8px 12px}
+  .cf-btn.ghost,.cf-btn.danger{min-height:40px}
+  .cf-chip{min-height:40px;padding:6px 12px}
+  .cf-modal{padding:8px}
+  .cf-modal-card{max-height:92vh;border-radius:12px}
+  .cf-modal-head,.cf-modal-body,.cf-modal-foot{padding-left:12px;padding-right:12px}
+  .cf-modal-foot .cf-check{flex:1 1 100%}
+  .cf-modal-foot .cf-btn{flex:1 1 0;white-space:nowrap}
+  .cf-modal-close{width:44px;height:44px;min-width:44px;min-height:44px}
+  .cf-search{min-width:0;width:100%}
+  .cf-table th,.cf-table td{padding:8px 8px;font-size:12.5px}
+  .cf-table td input,.cf-table td select{min-height:40px}
+  .cf-practice-grid{grid-template-columns:1fr}
+  .cf-practice-card{min-height:44px;display:flex;align-items:center}
+  .cf-q-opt{min-height:44px;padding:10px 12px}
+  .cf-dm-hide{min-height:40px;padding:4px 10px}
+  .cf-live-head .cf-btn{min-height:40px}
+}
+/* A6 课堂学情看板 */
+.ci-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 16px}
+.ci-kpi{background:linear-gradient(180deg,#f4fafb,#eef6f8);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
+.ci-kpi b{display:block;font-size:20px;color:var(--teal)}
+.ci-kpi span{font-size:12px;color:var(--mute)}
+.ci-sec{margin:14px 0}
+.ci-sec h4{margin:0 0 8px;font-size:14px;color:var(--dark);border-left:3px solid var(--teal);padding-left:8px}
+.ci-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ci-sec-head h4{margin:0}
+.ci-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.ci-controls select,.ci-controls input{border:1px solid var(--line);border-radius:7px;padding:5px 8px;font:inherit;font-size:12.5px;background:#fff;color:var(--ink)}
+.ci-controls input{min-width:160px}
+.ci-dist-row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12.5px}
+.ci-dist-name{width:36px;flex:none;color:var(--ink)}
+.ci-dist-val{width:74px;flex:none;text-align:right;color:var(--mute)}
+.ci-bar{display:inline-block;flex:1;height:9px;background:#eef3f5;border-radius:999px;overflow:hidden}
+.ci-bar i{display:block;height:100%;border-radius:999px;background:var(--teal)}
+.ci-bar i.ci-bar-normal{background:#3FA796}.ci-bar i.ci-bar-late{background:#E0A82E}.ci-bar i.ci-bar-early{background:#8E86E6}
+.ci-bar i.ci-bar-leave{background:#9AAEB6}.ci-bar i.ci-bar-absent{background:#C0392B}.ci-bar i.ci-bar-other{background:#9B7BD0}
+.ci-bar i.ci-bar-score{background:linear-gradient(90deg,#0F6E8C,#3FA796)}
+.ci-table-scroll{overflow:auto;max-height:46vh;border:1px solid var(--line);border-radius:10px}
+.ci-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.ci-table th,.ci-table td{padding:7px 9px;border-bottom:1px solid #eef3f5;text-align:left;white-space:nowrap}
+.ci-table thead th{background:#f2f8fa;color:var(--dark);font-weight:700;position:sticky;top:0;z-index:1}
+.ci-table tbody tr.ci-person:hover{background:#fbfdfe}
+.ci-mono{font-family:Consolas,monospace;color:var(--mute)}
+.ci-score{color:var(--teal);font-size:14px}
+.ci-table td .ci-bar{width:54px;margin-left:4px;vertical-align:middle}
+.ci-status{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}
+.ci-s-normal{background:#e7f4f0;color:#1F6B5C}.ci-s-late{background:#fff6e5;color:#8a6e22}
+.ci-s-early{background:#eef0fb;color:#5b54c9}.ci-s-leave{background:#eef2f3;color:#5A6B73}
+.ci-s-absent{background:#fdecec;color:#8a3b31}.ci-s-other{background:#f8f5ff;color:#6e55a3}
+.ci-tags{white-space:normal!important;min-width:130px}
+.ci-medal{display:inline-block;background:#fff6e0;color:#8a5a12;border:1px solid #efd9a8;border-radius:5px;padding:1px 5px;font-size:11px;margin:1px 2px 1px 0}
+.ci-alert{display:inline-block;background:#fdecec;color:#8a3b31;border:1px solid #e8b3ad;border-radius:5px;padding:1px 5px;font-size:11px;margin:1px 2px 1px 0}
+.ci-muted{color:var(--mute)}
+.ci-detail-btn{border:1px solid var(--line);background:#fff;color:var(--teal);border-radius:6px;padding:3px 8px;font:inherit;font-size:11.5px;cursor:pointer;min-height:30px}
+.ci-detail-btn:hover{background:var(--light)}
+.ci-detail-row td{background:#fbfdfe;white-space:normal}
+.ci-detail{font-size:12.5px;line-height:1.8;color:var(--ink);padding:4px 2px}
+.ci-rules{margin-top:14px;border:1px solid var(--line);border-radius:10px;background:#fbfdfe;padding:8px 14px}
+.ci-rules summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--dark)}
+.ci-rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px;font-size:12.5px;line-height:1.75}
+.ci-rule-grid ul{margin:6px 0 0;padding-left:18px;color:var(--ink)}
+.ci-footnote{font-size:12px;color:var(--mute);line-height:1.7;margin:10px 0 2px}
+.ci-footnote code{background:#eef6f8;color:var(--teal);padding:1px 5px;border-radius:4px}
+@media (max-width:700px){
+  .ci-kpis{grid-template-columns:repeat(2,1fr)}
+  .ci-rule-grid{grid-template-columns:1fr}
+  .ci-detail-btn{min-height:40px}
+}
+
 </style>
 </head>
 <body>
@@ -589,7 +687,7 @@ body.cf-lock{overflow:hidden}
 
 <div class="demo-main">
 
-  <h2 class="sec">一、本次优化的四项改进</h2>
+  <h2 class="sec">一、本次优化的五项改进</h2>
   <div class="demo-grid">
     <div class="demo-card">
       <h3>教师身份改进 <span class="tag">A3 安全</span></h3>
@@ -607,16 +705,21 @@ body.cf-lock{overflow:hidden}
       <h3>课堂数据入仓 <span class="tag">A5 数据</span></h3>
       <p>名单 / 弹幕 / 题目 / 答卷以 JSON / CSV 文本纳入仓库 <code>data/classroom-ISAD/</code>，学号脱敏、重复作答标记，可版本化、可追溯。</p>
     </div>
+    <div class="demo-card">
+      <h3>课堂学情看板 <span class="tag">A6 可视化</span></h3>
+      <p>把名单考勤、弹幕、答题与正确率按人汇总，提供<b>班级 KPI、考勤分布条、个人状态画像、透明积分与勋章、学情预警</b>及 CSV 导出，让课程情况与每个人状态一目了然。</p>
+    </div>
   </div>
 
   <h2 class="sec">二、现场演示操作（右下角悬浮条）</h2>
   <div class="demo-card">
     <ol class="steps">
-      <li>点击页面<b>右下角绿色「ClassFlow」悬浮条</b>，展开工具栏（名单 / 互动 / 弹幕 / 练习 / 上传）。</li>
+      <li>点击页面<b>右下角绿色「ClassFlow」悬浮条</b>，展开工具栏（名单 / 互动 / 弹幕 / 练习 / 上传 / 学情）。</li>
       <li>点击<b>「名单」</b>：可粘贴或导入选课名单，观察状态标记与本地保存；重复学号、非法学号、专业缺省均有提示。</li>
       <li>点击<b>「互动」→ 选择「学生」进入课堂</b>：昵称填「李明」，课堂号默认 ISAD；发一条弹幕。</li>
       <li><b>切换身份为教师</b>：教师口令为课程公开演示值（见考试设计文档 1.1 节），一次性课堂码填任意 6–12 位字母数字（如 <code>ABC123</code>）；可看到 SHA-256 哈希校验通过。</li>
       <li>教师端<b>发布题目</b>（如"需求分析阶段核心产出？"选项 A/B/C/D，正确答案 A），学生端作答，教师端<b>查看统计</b>——显示各选项占比与<b>正确率</b>，可导出 CSV。</li>
+      <li>点击<b>「学情」</b>打开<b>课堂学情看板</b>：可点「载入演示样例」一键查看全班 KPI、考勤分布、个人状态画像、平时分与勋章、需关注预警，支持排序/搜索/明细展开与导出学情 CSV（对照老师版运行效果）。</li>
       <li>演示结束：在浏览器控制台执行 <code>ClassFlowCloud.mockSnapshot()</code> 可查看本轮产生的全部课堂数据，与仓库 <code>data/</code> 归档字段一一对应。</li>
     </ol>
   </div>
@@ -1646,6 +1749,7 @@ body.cf-lock{overflow:hidden}
         '<button type="button" class="cf-tool" data-cf="danmaku" aria-pressed="false"><span class="cf-ico">弹</span><span>弹幕</span></button>' +
         '<button type="button" class="cf-tool" data-cf="practice"><span class="cf-ico">练</span><span>练习</span></button>' +
         '<button type="button" class="cf-tool" data-cf="export" title="上传到线上仓库（GitHub）"><span class="cf-ico">云</span><span>上传</span></button>' +
+        '<button type="button" class="cf-tool" data-cf="insight" title="课堂学情看板：课程情况与个人状态可视化"><span class="cf-ico">情</span><span>学情</span></button>' +
       '</div>' +
       '<button type="button" class="cf-toggle" id="cfToggle" aria-expanded="false" aria-controls="cfTools" aria-label="展开 ClassFlow 课堂工具">' +
         '<span class="cf-mark">CF</span><span class="cf-name">ClassFlow</span><span class="cf-arrow" aria-hidden="true">›</span>' +
@@ -1678,6 +1782,7 @@ body.cf-lock{overflow:hidden}
       else if(action === "danmaku") toggleDanmaku(btn);
       else if(action === "practice") openPractice();
       else if(action === "export") openUploadModal();
+      else if(action === "insight") openInsight();
     });
   }
 
@@ -2508,12 +2613,301 @@ body.cf-lock{overflow:hidden}
     }
   });
 
+  /* ===========================================================
+     A6 课堂学情看板（方向2 公平性与智能性 · 课程情况与个人状态可视化）
+     数据源：完全复用现有名单 + mock 云端三表，不新增存储、不发网络请求
+     积分口径透明可复现；学号脱敏；仅本地演示，不写线上生产数据
+     =========================================================== */
+  var INSIGHT_RULES = {
+    base: 60, max: 100,
+    att: {"正常":2, "迟到":1, "早退":-1, "请假":0, "缺勤":-3, "其他":0},
+    danmakuPer: 1, danmakuCap: 5,
+    answerPer: 1, correctBonus: 2
+  };
+  function ciMask(sid){
+    var s = String(sid || "");
+    return s.length >= 6 ? s.slice(0,4) + "****" + s.slice(-2) : (s.length >= 4 ? s.slice(0,2) + "****" : "****");
+  }
+  function ciNorm(s){ return trim(String(s == null ? "" : s)).replace(/\s+/g, ""); }
+  function ciClamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+
+  function buildInsightModel(){
+    var roster = state.roster && Array.isArray(state.roster.学生) ? state.roster.学生 : [];
+    var snap = (cloud() && cloud().mockSnapshot) ? cloud().mockSnapshot() : {danmaku:[], questions:[], answers:[]};
+    var danmaku = snap.danmaku || [], questions = snap.questions || [], answers = snap.answers || [];
+    var qById = {};
+    questions.forEach(function(q){ qById[String(q.id)] = q; });
+
+    // 每人聚合（按姓名/昵称关联名单与互动记录）
+    var map = {};
+    roster.forEach(function(s, idx){
+      var name = trim(s.姓名 || "");
+      var key = ciNorm(name) || ("__row" + idx);
+      if(!map[key]){
+        map[key] = {
+          key: key, name: name || "（未填姓名）", sidMask: ciMask(s.学号),
+          major: trim(s.专业 || "") || "未填写", status: STATUS.indexOf(s.状态) > -1 ? s.状态 : "正常",
+          note: trim(s.备注 || ""), danmaku: 0, answered: 0, correct: 0,
+          details: {dm: [], ans: []}
+        };
+      }
+    });
+    function personOf(nick){
+      var k = ciNorm(nick);
+      return map[k] || null;
+    }
+    danmaku.forEach(function(d){
+      if(d.visible === false) return;
+      var p = personOf(d.nickname);
+      if(!p) return;
+      p.danmaku++;
+      p.details.dm.push({text: d.content || "", at: d.created_at || ""});
+    });
+    // 公平性：同一昵称对同一题只计首份有效作答
+    var seen = {};
+    answers.forEach(function(a){
+      var q = qById[String(a.question_id)];
+      var dupKey = ciNorm(a.display_name) + "#" + a.question_id;
+      if(seen[dupKey]) return;
+      seen[dupKey] = true;
+      if(!(a.choice >= 0 && a.choice < 4)) return;
+      var p = personOf(a.display_name);
+      if(!p) return;
+      p.answered++;
+      var isCorrect = q && typeof q.answer_index === "number" && a.choice === q.answer_index;
+      if(isCorrect) p.correct++;
+      p.details.ans.push({qid: a.question_id, stem: q ? q.stem : "", pick: "ABCD"[a.choice],
+        correct: isCorrect, at: a.created_at || ""});
+    });
+
+    var people = Object.keys(map).map(function(k){ return map[k]; });
+    people.forEach(function(p){
+      p.rate = p.answered ? Math.round(p.correct * 100 / p.answered) : 0;
+      var dmPts = Math.min(p.danmaku * INSIGHT_RULES.danmakuPer, INSIGHT_RULES.danmakuCap);
+      var ansPts = p.answered * INSIGHT_RULES.answerPer + p.correct * INSIGHT_RULES.correctBonus;
+      p.score = ciClamp(INSIGHT_RULES.base + (INSIGHT_RULES.att[p.status] || 0) + dmPts + ansPts, 0, INSIGHT_RULES.max);
+      p.medals = [];
+      if(p.status === "正常") p.medals.push("全勤之星");
+      if(p.danmaku >= 3) p.medals.push("活跃发言");
+      if(p.correct >= 2) p.medals.push("答题达人");
+      if(p.answered >= 2 && p.rate >= 80) p.medals.push("精准标兵");
+      p.alerts = [];
+      if(p.status === "缺勤") p.alerts.push("缺勤");
+      if(p.status === "迟到") p.alerts.push("迟到");
+      if(p.danmaku === 0 && p.answered === 0) p.alerts.push("未参与互动");
+      if(p.answered >= 2 && p.rate < 50) p.alerts.push("正确率偏低");
+    });
+
+    // 班级总览
+    var statusDist = {};
+    STATUS.forEach(function(s){ statusDist[s] = 0; });
+    people.forEach(function(p){ statusDist[p.status] = (statusDist[p.status] || 0) + 1; });
+    var present = statusDist["正常"] + statusDist["迟到"] + statusDist["早退"];
+    var attRate = people.length ? Math.round(present * 100 / people.length) : 0;
+    var totalCorrect = people.reduce(function(m, p){ return m + p.correct; }, 0);
+    var totalAnswered = people.reduce(function(m, p){ return m + p.answered; }, 0);
+    var avgRate = totalAnswered ? Math.round(totalCorrect * 100 / totalAnswered) : 0;
+    var participants = 0;
+    people.forEach(function(p){ if(p.danmaku > 0 || p.answered > 0) participants++; });
+    var kpi = {
+      students: people.length, attRate: attRate, questions: questions.length,
+      answers: totalAnswered, participants: participants, danmaku: danmaku.length,
+      avgRate: avgRate, medals: people.reduce(function(m, p){ return m + p.medals.length; }, 0),
+      alerts: people.reduce(function(m, p){ return m + p.alerts.length; }, 0)
+    };
+    return {kpi: kpi, statusDist: statusDist, people: people, questions: questions,
+      danmakuCount: danmaku.length, answerCount: answers.length};
+  }
+
+  function ciBar(pct, cls){
+    return '<span class="ci-bar"><i class="' + (cls || "") + '" style="width:' + ciClamp(pct, 0, 100) + '%"></i></span>';
+  }
+  function ciRenderBody(m, sortBy, keyword){
+    var kw = trim(keyword || "").toLowerCase();
+    var list = m.people.slice();
+    if(sortBy === "score") list.sort(function(a, b){ return b.score - a.score || a.name.localeCompare(b.name); });
+    else if(sortBy === "danmaku") list.sort(function(a, b){ return b.danmaku - a.danmaku || b.score - a.score; });
+    else if(sortBy === "rate") list.sort(function(a, b){ return b.rate - a.rate || b.score - a.score; });
+    else list.sort(function(a, b){ return a.name.localeCompare(b.name); });
+    if(kw) list = list.filter(function(p){
+      return (p.name + " " + p.sidMask + " " + p.major + " " + p.status).toLowerCase().indexOf(kw) > -1;
+    });
+
+    var k = m.kpi;
+    var html = '<div class="ci-kpis">' +
+      [["选课人数", k.students + " 人"], ["出勤率", k.attRate + "%"],
+       ["已发题目", k.questions + " 题"], ["有效作答", k.answers + " 份"],
+       ["参与人数", k.participants + " 人"], ["弹幕条数", k.danmaku + " 条"],
+       ["平均正确率", k.avgRate + "%"], ["需关注", k.alerts + " 项"]].map(function(x){
+        return '<div class="ci-kpi"><b>' + esc(x[1]) + '</b><span>' + esc(x[0]) + '</span></div>';
+      }).join("") + '</div>';
+
+    html += '<div class="ci-sec"><h4>考勤状态分布</h4><div class="ci-dist">' +
+      STATUS.map(function(s){
+        var n = m.statusDist[s] || 0;
+        var pct = k.students ? Math.round(n * 100 / k.students) : 0;
+        return '<div class="ci-dist-row"><span class="ci-dist-name">' + s + '</span>' +
+          ciBar(pct, "ci-bar-" + STATUS_CODE[s]) + '<span class="ci-dist-val">' + n + ' 人 · ' + pct + '%</span></div>';
+      }).join("") + '</div></div>';
+
+    html += '<div class="ci-sec"><div class="ci-sec-head"><h4>个人状态画像（' + list.length + ' 人）</h4>' +
+      '<div class="ci-controls"><label>排序 <select id="ciSort">' +
+      [["score","平时分"],["name","姓名"],["danmaku","发言"],["rate","正确率"]].map(function(o){
+        return '<option value="' + o[0] + '"' + (sortBy === o[0] ? " selected" : "") + '>' + o[1] + '</option>';
+      }).join("") + '</select></label><input id="ciSearch" type="text" placeholder="搜索姓名/学号/专业" value="' + esc(keyword || "") + '"></div></div>';
+
+    if(!m.people.length){
+      html += '<div class="cf-empty">尚未导入名单。请先在「名单」导入选课名单，或点右下角「载入演示样例」查看可视化效果。</div>';
+    } else if(!list.length){
+      html += '<div class="cf-empty">没有匹配「' + esc(keyword) + '」的学生。</div>';
+    } else {
+      html += '<div class="ci-table-scroll"><table class="ci-table"><thead><tr>' +
+        '<th>学号</th><th>姓名</th><th>专业</th><th>考勤</th><th>发言</th><th>答题/正确</th><th>正确率</th><th>平时分</th><th>勋章 / 关注</th><th></th></tr></thead><tbody>';
+      list.forEach(function(p){
+        var i = m.people.indexOf(p);
+        html += '<tr class="ci-person"><td class="ci-mono">' + esc(p.sidMask) + '</td>' +
+          '<td><b>' + esc(p.name) + '</b></td><td>' + esc(p.major) + '</td>' +
+          '<td><span class="ci-status ci-s-' + STATUS_CODE[p.status] + '">' + esc(p.status) + '</span></td>' +
+          '<td>' + p.danmaku + '</td><td>' + p.correct + '/' + p.answered + '</td>' +
+          '<td>' + (p.answered ? p.rate + '%' : '—') + '</td>' +
+          '<td><b class="ci-score">' + p.score + '</b>' + ciBar(p.score, "ci-bar-score") + '</td>' +
+          '<td class="ci-tags">' + (p.medals.map(function(x){ return '<span class="ci-medal">' + esc(x) + '</span>'; }).join("") +
+            p.alerts.map(function(x){ return '<span class="ci-alert">' + esc(x) + '</span>'; }).join("") || '<span class="ci-muted">—</span>') + '</td>' +
+          '<td><button type="button" class="ci-detail-btn" data-ci-detail="' + i + '">明细</button></td></tr>';
+        html += '<tr class="ci-detail-row" id="ciDetail' + i + '" hidden><td colspan="10"><div class="ci-detail">' +
+          '<div><b>弹幕 ' + p.details.dm.length + ' 条</b>' + (p.details.dm.length ? '：' + p.details.dm.slice(-5).map(function(d){ return esc(d.text); }).join("｜") : '（暂无）') + '</div>' +
+          '<div><b>作答 ' + p.details.ans.length + ' 次</b>' + (p.details.ans.length ? '：' + p.details.ans.map(function(a){ return '#' + a.qid + ' ' + a.pick + (a.correct ? ' ✓' : ' ✗'); }).join("｜") : '（暂无）') + '</div>' +
+          (p.note ? '<div><b>备注：</b>' + esc(p.note) + '</div>' : '') + '</div></td></tr>';
+      });
+      html += '</tbody></table></div>';
+    }
+    html += '</div>';
+
+    html += '<details class="ci-rules"><summary>积分规则与勋章口径（透明可查 · 方向2 公平性）</summary>' +
+      '<div class="ci-rule-grid"><div><b>平时分构成</b><ul>' +
+      '<li>起始分 ' + INSIGHT_RULES.base + ' 分，封顶 ' + INSIGHT_RULES.max + ' 分</li>' +
+      '<li>考勤：正常 +2 / 迟到 +1 / 早退 -1 / 请假 0 / 缺勤 -3 / 其他 0</li>' +
+      '<li>弹幕发言：每条 +1，上限 +' + INSIGHT_RULES.danmakuCap + ' 分</li>' +
+      '<li>有效作答：每份 +1，答对额外 +' + INSIGHT_RULES.correctBonus + ' 分</li>' +
+      '<li>同一昵称对同一题仅计首份作答（防重复作答）</li></ul></div>' +
+      '<div><b>勋章与健康提示</b><ul>' +
+      '<li>全勤之星：考勤状态为正常</li>' +
+      '<li>活跃发言：弹幕 ≥3 条｜答题达人：答对 ≥2 题</li>' +
+      '<li>精准标兵：作答 ≥2 且正确率 ≥80%</li>' +
+      '<li>需关注：缺勤 / 迟到 / 未参与互动 / 正确率 &lt;50%</li></ul></div></div>' +
+      '<p class="ci-footnote">口径说明：按「姓名 ↔ 昵称」关联名单与互动记录；学号统一按 <code>2503****18</code> 脱敏；数据全部来自浏览器本地 mock，不连接线上云端、不写生产数据。评分规则透明可复现，供教师辅助课堂干预。</p></details>';
+    return html;
+  }
+
+  function ciExportCsv(m){
+    var head = ["脱敏学号","姓名","专业","考勤状态","发言数","有效作答","答对","正确率","平时分","勋章","需关注"];
+    var rows = [head];
+    m.people.slice().sort(function(a, b){ return b.score - a.score; }).forEach(function(p){
+      rows.push([p.sidMask, p.name, p.major, p.status, p.danmaku, p.answered, p.correct,
+        p.answered ? p.rate + "%" : "", p.score, p.medals.join("、"), p.alerts.join("、")]);
+    });
+    var csv = "\ufeff" + rows.map(function(r){ return r.map(csvCell).join(","); }).join("\r\n");
+    downloadText(csv, "课堂学情画像.csv", "text/csv;charset=utf-8");
+    toast("已导出 课堂学情画像.csv（学号已脱敏）");
+  }
+
+  function ciSeedDemo(){
+    // 载入本地演示样例（合成数据、脱敏学号），便于现场一键展示完整可视化
+    var demoRoster = {
+      课程: "信息系统分析与设计", 更新时间: new Date().toISOString().slice(0,16).replace("T"," "),
+      学生: [
+        {序号:1, 学号:"2503408018", 姓名:"蔡可欣", 专业:"信息资源管理", 状态:"正常", 备注:"课代表"},
+        {序号:2, 学号:"2503408021", 姓名:"李明", 专业:"信息资源管理", 状态:"正常", 备注:""},
+        {序号:3, 学号:"2503408022", 姓名:"王芳", 专业:"图书馆学", 状态:"迟到", 备注:""},
+        {序号:4, 学号:"2503408023", 姓名:"张强", 专业:"档案学", 状态:"缺勤", 备注:""},
+        {序号:5, 学号:"2503408024", 姓名:"赵敏", 专业:"信息资源管理", 状态:"请假", 备注:"病假"}
+      ]
+    };
+    state.roster = demoRoster; saveLocal();
+    var c = cloud();
+    if(c && c.mockReset) c.mockReset();
+    var id = c && c.getIdentity ? c.getIdentity() : null;
+    if(!id && c && c.setIdentity) c.setIdentity("student", "ISAD", "李明");
+    var dm = [
+      {room:"ISAD", content:"需求分析要画用例图吗？", nickname:"蔡可欣", visible:true, created_at:"2026-12-18T19:32:00Z"},
+      {room:"ISAD", content:"老师，正确率怎么算的", nickname:"李明", visible:true, created_at:"2026-12-18T19:33:00Z"},
+      {room:"ISAD", content:"延后5分钟签到很人性化", nickname:"蔡可欣", visible:true, created_at:"2026-12-18T19:34:00Z"},
+      {room:"ISAD", content:"用例extend方向别搞反", nickname:"李明", visible:true, created_at:"2026-12-18T19:35:00Z"},
+      {room:"ISAD", content:"已收到，谢谢老师", nickname:"王芳", visible:true, created_at:"2026-12-18T19:36:00Z"},
+      {room:"ISAD", content:"学情看板能导出CSV太方便了", nickname:"蔡可欣", visible:true, created_at:"2026-12-18T19:36:30Z"}
+    ];
+    var qs = [
+      {room:"ISAD", stem:"需求分析阶段的核心产出是什么？",
+        options:JSON.stringify(["需求规格说明书","项目计划","测试报告","用户手册"]),
+        answer_index:0, explanation:"SRS 是需求阶段核心交付物", published:true, created_at:"2026-12-18T19:31:00Z"},
+      {room:"ISAD", stem:"教师凭据在前端应以何种形式保存？",
+        options:JSON.stringify(["明文口令","SHA-256 哈希","Base64","不保存"]),
+        answer_index:1, explanation:"只存不可逆哈希，源码无明文", published:true, created_at:"2026-12-18T19:38:00Z"}
+    ];
+    var ans = [
+      {question_id:1, room:"ISAD", display_name:"蔡可欣", choice:0, created_at:"2026-12-18T19:37:00Z"},
+      {question_id:1, room:"ISAD", display_name:"李明", choice:0, created_at:"2026-12-18T19:37:10Z"},
+      {question_id:1, room:"ISAD", display_name:"王芳", choice:2, created_at:"2026-12-18T19:37:20Z"},
+      {question_id:1, room:"ISAD", display_name:"李明", choice:0, created_at:"2026-12-18T19:37:30Z"},
+      {question_id:2, room:"ISAD", display_name:"蔡可欣", choice:1, created_at:"2026-12-18T19:39:00Z"},
+      {question_id:2, room:"ISAD", display_name:"李明", choice:1, created_at:"2026-12-18T19:39:10Z"}
+    ];
+    try {
+      localStorage.setItem("cf_mock_danmaku_v1", JSON.stringify(dm.map(function(r, i){ r.id = i+1; return r; })));
+      localStorage.setItem("cf_mock_questions_v1", JSON.stringify(qs.map(function(r, i){ r.id = i+1; return r; })));
+      localStorage.setItem("cf_mock_answers_v1", JSON.stringify(ans.map(function(r, i){ r.id = i+1; return r; })));
+    } catch(e){}
+  }
+
+  function openInsight(){
+    var m = buildInsightModel();
+    var state_ci = {sort: "score", kw: ""};
+    function draw(){
+      var body = ciRenderBody(m, state_ci.sort, state_ci.kw);
+      openModal("课堂学情看板 · 课程情况与个人状态", body,
+        '<button type="button" class="cf-btn" id="ciExport">导出学情 CSV</button>' +
+        '<button type="button" class="cf-btn ghost" id="ciSeed">载入演示样例</button>' +
+        '<button type="button" class="cf-btn ghost" data-cf-modal="close">关闭</button>');
+      var modal = state.modal;
+      var sortEl = byId("ciSort"), searchEl = byId("ciSearch");
+      if(sortEl) sortEl.addEventListener("change", function(){ state_ci.sort = sortEl.value; draw(); });
+      if(searchEl) searchEl.addEventListener("input", function(){
+        state_ci.kw = searchEl.value;
+        var pos = searchEl.selectionStart;
+        draw();
+        var again = byId("ciSearch");
+        if(again){ again.focus(); try { again.setSelectionRange(pos, pos); } catch(e){} }
+      });
+      if(!modal.getAttribute("data-ci-bound")){
+        modal.setAttribute("data-ci-bound", "1");
+        modal.addEventListener("click", function(e){
+          var d = e.target.closest ? e.target.closest("[data-ci-detail]") : null;
+          if(d){
+            var row = byId("ciDetail" + d.getAttribute("data-ci-detail"));
+            if(row) row.hidden = !row.hidden;
+          }
+        });
+      }
+      var exp = byId("ciExport");
+      if(exp) exp.addEventListener("click", function(){ ciExportCsv(m); });
+      var seed = byId("ciSeed");
+      if(seed) seed.addEventListener("click", function(){
+        ciSeedDemo();
+        toast("已载入本地演示样例（合成数据，学号已脱敏）");
+        openInsight();
+      });
+    }
+    draw();
+  }
+
   /* 供自动化检查使用 */
   window.ClassFlow = {
     parseText: parseRosterText,
     guessMapping: guessMapping,
     rosterJson: rosterJson,
-    getRoster: function(){ return state.roster; }
+    getRoster: function(){ return state.roster; },
+    openInsight: openInsight,
+    buildInsightModel: buildInsightModel
   };
 })();
 
